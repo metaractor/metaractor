@@ -354,6 +354,25 @@ describe Metaractor do
         Metaractor.clear_types!
       end
 
+      it "passes typecast values to validate_parameters" do
+        Metaractor.register_type(:symbol, ->(value) { value.to_sym })
+        param_test_class.parameter :foo, type: :symbol
+
+        result = param_test_class.call(foo: "bar")
+        expect(result).to be_failure
+        expect(result.error_messages).to include "bar required when foo is bar"
+      end
+
+      it "casts defaults once before custom validation" do
+        param_test_class.parameter :foo, default: "bar", type: ->(value) { [value] }
+        param_test_class.validate_parameters { context.validated_foo = context.foo }
+
+        result = param_test_class.call
+        expect(result).to be_success
+        expect(result.validated_foo).to eq ["bar"]
+        expect(result.foo).to eq ["bar"]
+      end
+
       it "casts types from a callable" do
         result = types_class.call(
           foo: :a_symbol

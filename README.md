@@ -141,7 +141,8 @@ required :is_awesome, type: :boolean
 
 ### Custom Validation
 
-Metaractor supports doing custom validation before any user supplied before_hooks run.
+Custom `validate_parameters` hooks see the typecast values, including defaults.
+They run before any user-supplied `before` hooks.
 
 ```ruby
 validate_parameters do
