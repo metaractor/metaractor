@@ -14,7 +14,6 @@ module Metaractor
         before :remove_blank_values
         before :apply_defaults
         before :validate_required_parameters
-        before :apply_types
       end
     end
 
@@ -199,6 +198,7 @@ module Metaractor
         require_parameter tree
       end
 
+      apply_types
       run_validate_hooks
 
       context.fail! unless context.errors.empty?
